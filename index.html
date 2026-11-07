@@ -1,408 +1,151 @@
 <!doctype html>
-<html>
-
+<html lang="en">
 <head>
-    <title>Savan Nahar</title>
-    <meta charset="utf-8" />
-    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
-
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <meta name="description" content="Savan Nahar" />
-    <meta name="keywords" content="Savan Nahar Stony Brook COEP New York Data Science Graduate student internship job new hire recruitment OPT CPT skylinelabs skyline SBU College of Engineering Pune" />
-
-    <meta name="author" content="Savan Nahar">
-    <meta name="robots" content="index, follow">
-
-    <meta property="og:title" content="Savan Nahar">
-    <meta property="og:site_name" content="Savan Nahar">
-    <meta property="og:url" content="https://savannahar68.github.io/">
-    <meta property="og:description" content="Savan Nahar">
-    <meta property="og:type" content="website">
-
-    <meta name="theme-color" content="black">
-    <meta name="msapplication-navbutton-color" content="black">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-
-
-    <link rel="shortcut icon" type="image" href="favicon.ico" />
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-         crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="resume.css" media="screen" />
-    <style type="text/css">
-        body {
-            background-color: #1c0219de;
-            margin: 0;
-            padding: 0;
-            font-family: "Courier", Monaco, monospace;
-            color: #ffffff;
-        }
-    </style>
-    
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-170631233-1"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'UA-170631233-1');
-    </script>
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savan Nahar</title>
+<meta name="description" content="Savan Nahar works on databases and distributed systems. Building vector and hybrid search at Infino, an open-source retrieval engine written in Rust.">
+<meta property="og:title" content="Savan Nahar">
+<meta property="og:description" content="Databases and distributed systems. Building vector and hybrid search at Infino.">
+<meta property="og:url" content="https://savannahar68.github.io/">
+<meta property="og:image" content="https://savannahar68.github.io/assets/savan.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
-
 <body>
+<main class="wrap">
+
+  <header class="intro">
     <div>
-        <div class="col-md-12" style="color:white; white-space: pre;">
- ____                           _   _       _                
-/ ___|  __ ___   ____ _ _ __   | \ | | __ _| |__   __ _ _ __ 
-\___ \ / _` \ \ / / _` | '_ \  |  \| |/ _` | '_ \ / _` | '__|
- ___) | (_| |\ V / (_| | | | | | |\  | (_| | | | | (_| | |   
-|____/ \__,_| \_/ \__,_|_| |_| |_| \_|\__,_|_| |_|\__,_|_| 
+      <h1>Savan Nahar</h1>
+      <p class="role">databases · distributed systems · rust</p>
+      <p class="lede">I work on databases. Right now I'm building vector and hybrid search at <a href="https://infino.ai">Infino</a>, an <a href="https://github.com/infino-ai/infino">open-source retrieval engine</a> in Rust that runs full-text, vector and SQL search over one copy of data in Parquet on object storage.</p>
+      <p>Before Infino I led the checkout platform team at CRED, and before that I spent two years at Arcesium on a distributed profit and loss engine for hedge funds. I've been writing code since 2014, and I write about what I learn on <a href="https://savannahar68.medium.com">Medium</a>.</p>
+      <nav class="links">
+        <a href="https://github.com/savannahar68">github</a>
+        <a href="https://www.linkedin.com/in/savannahar/">linkedin</a>
+        <a href="https://savannahar68.medium.com">medium</a>
+        <a href="mailto:savannaharwork@gmail.com">email</a>
+      </nav>
+    </div>
+    <img src="/assets/savan.jpg" alt="Savan Nahar">
+  </header>
 
-        </div>
-            <div id="head">
-                <p class="welcome"> Hello World !
-                    (start with "<strong class="bold" style="color:#ff00e4">help</strong>" to know all the commands).
-                    </p>
-                  <p class="welcome">Don't like the terminal feel? visit <a href="uisite/index.html" target="_blank">UI based website </a></p>
-               </div>
+  <section>
+    <h2>What I'm working on</h2>
+    <div class="now">
+      <p>At Infino I own vector search, hybrid search and the optimizer in our <a href="https://github.com/infino-ai/infino">open-source engine</a>. Most of my time goes into making search over a billion vectors fast without anyone having to tune it by hand.</p>
+      <ul>
+        <li><strong>Vector search.</strong> The vector index lives as a hidden table next to your data and gets rebuilt at commit time. I built the SQ8 compaction, centroid-routed row placement for the IVF and RaBitQ index, and dedicated reader pools for vector queries.</li>
+        <li><strong>Hybrid search.</strong> Hybrid queries read vectors from the index instead of the Parquet files, and you can run them from SQL through DataFusion table functions.</li>
+        <li><strong>The optimizer.</strong> I built compaction end to end, from picking what to merge to committing safely under optimistic concurrency, cleaning up tombstones and garbage collecting old files. It runs as a fleet with a dedicated optimizer per database.</li>
+        <li><strong>Benchmarks.</strong> We run nightly benchmarks against turbopuffer, Tantivy, Lucene and Lance, so a regression shows up the next morning.</li>
+      </ul>
+    </div>
+  </section>
 
-            <div id="resume-container">
-                <div id="executed_commands">
-                    <div></div>
-                </div>
+  <section class="posts">
+    <h2>Writing</h2>
+    <div class="row"><span class="when">Nov 2026</span><a href="https://savannahar68.medium.com/the-hidden-index-why-search-cant-just-be-exact-match-anymore-26b7537c92e1">The Hidden Index: why search can't just be exact match anymore<span class="tag">new series</span></a></div>
+    <div class="row"><span class="when">Jul 2026</span><a href="https://savannahar68.medium.com/mmap-behind-the-scenes-in-a-database-263186dda699">mmap behind the scenes in a database</a></div>
+    <div class="row"><span class="when">Jul 2026</span><a href="https://savannahar68.medium.com/tokio-for-i-o-rayon-for-cpu-whats-actually-happening-underneath-and-how-we-bridge-them-in-a-2c522fc4d786">Tokio for I/O, rayon for CPU: what's actually happening underneath</a></div>
+    <div class="row"><span class="when">May 2026</span><a href="https://savannahar68.medium.com/your-eks-public-endpoint-is-probably-open-to-the-world-8a5ebdc1d6b5">Your EKS public endpoint is probably open to the world</a></div>
+    <div class="row"><span class="when">May 2026</span><a href="https://savannahar68.medium.com/we-used-s3-as-a-metadata-store-for-our-database-pt-1-7ff2b9ff4a3c">We used S3 as a metadata store for our database</a></div>
+    <div class="row"><span class="when">Jan 2026</span><a href="https://savannahar68.medium.com/it-works-on-linux-but-not-on-macos-879d089e8d9b">Rust tests hanging on macOS: a dlopen bug caused by a Go runtime</a></div>
+    <div class="row"><span class="when">Sep 2025</span><a href="https://savannahar68.medium.com/how-thread-starvation-killed-our-production-server-fb5ba855aa57">Avoiding Rust thread starvation: lessons from a production outage</a></div>
+    <div class="row"><span class="when">Jun 2025</span><a href="https://savannahar68.medium.com/scaling-opensearch-for-optimal-performance-6b0b50ffe696">How CRED scaled OpenSearch</a></div>
+    <div class="row"><span class="when">Jun 2025</span><a href="https://savannahar68.medium.com/smart-concurrency-with-dashmap-leveraging-inner-mutability-for-performance-and-safety-b67affe42312">Safe, fast concurrency in Rust with DashMap</a></div>
+    <div class="row"><span class="when">Mar 2025</span><a href="https://savannahar68.medium.com/rust-deadlock-do-not-hold-blocking-locks-over-await-1628bf12c6d9">How to avoid async deadlocks in Rust</a></div>
+  </section>
 
-                <div id="command-line">
-						<span style="color:#3ffb57">savan@nahar:-$</span>
-                    <input type="text" autofocus="autofocus" id="command" />
-                </div>
-            </div>
-        </div>
+  <section class="posts">
+    <h2>Talks</h2>
+    <div class="row"><span class="when">OpenSearchCon</span><a href="https://www.youtube.com/watch?v=Cjr4RkWwpKc">CRED's journey of building a scalable, domain-agnostic order management system</a></div>
+    <div class="row"><span class="when">Dec 2024</span><span>Event-driven architecture at scale in checkout <span class="muted">· internal, CRED</span></span></div>
+    <div class="row"><span class="when">Sep 2024</span><span>OpenSearch best practices at scale <span class="muted">· internal, CRED</span></span></div>
+    <div class="row"><span class="when">Oct 2021</span><span>Tuning the memory allocator to make RocksDB faster <span class="muted">· internal, Arcesium</span></span></div>
+  </section>
 
-        <div id="about">
-            <div>
-                <p>
-						Hi, My name is Savan Nahar. I'm a Computer Science graduate from College Of Engineering, Pune. 
-                        I'm passionate about Software Development and Data science and frequently participate in hackathons. 
-                        I've interned at VMware, Arcesium India, and Nanostuffs Technologies PVT.LTD. 
-                        Currently working as Senior Software Engineer at Arcesium India.
+  <section>
+    <h2>Experience</h2>
 
-                        I love to find innovative solutions to real world problems. 
-                        
-			   </p>
-				<p>
-						I consider myself a quick and constant learner. I can adapt to new technology within a short amount of time. My technical interests lie in End to End application development with optimization and problem solving in general. I like to eliminate manual task and automate things which we need/do daily. PS - Check my github :)
-				</p>
-				<p>
-						I'm a die hard Elon Musk and Robert Downey Jr(Iron Man) Fan, and I cannot stand people using LIGHT IDE THEME :p 
-				</p>
-            </div>
+    <div class="job row">
+      <span class="when">2023 – now</span>
+      <div>
+        <h3>Infino <span class="where">· founding team, Bengaluru</span></h3>
+        <p class="muted">Part-time from 2023, full-time since April 2025. Infino raised a $7.5M seed led by Bessemer Venture Partners.</p>
+        <ul>
+          <li>Own vector search, hybrid search and the optimizer in <a href="https://github.com/infino-ai/infino">the open-source engine</a>, and built the nightly benchmarks against turbopuffer, Tantivy, Lucene and Lance.</li>
+          <li>Replaced per-table Tokio runtimes and rayon pools with process-wide ones. That raised full-text throughput by 24% and vector throughput by 20% under multi-tenant load, cut idle threads from 122 to 32, and cut commit time by about 25%.</li>
+          <li>On our first engine, a log analytics engine, I built a query layer that runs QueryDSL, PromQL and SQL over the same logs and metrics without duplicating data. Custom segment-level data structures made the index 52% smaller and numeric aggregations 50% faster.</li>
+          <li>Migrated the metadata plane to FoundationDB with a zero-downtime dual-write cutover on a live multi-tenant cluster. Along the way I tracked down silent hangs caused by FoundationDB's infinite-retry default and got three fixes merged into foundationdb-rs and the FoundationDB Kubernetes operator.</li>
+        </ul>
+      </div>
+    </div>
 
-        </div>
+    <div class="job row">
+      <span class="when">2022 – 2025</span>
+      <div>
+        <h3>CRED <span class="where">· Bengaluru</span></h3>
+        <p class="muted">SDE 3 and team lead, Apr 2024 – Apr 2025. SDE 2 on core payments, Jul 2022 – Mar 2024.</p>
+        <ul>
+          <li>Led the team that owned the order management system, the pricing engine, the fee engine and the central transaction repository, and was the main point of contact on checkout for every line of business at CRED.</li>
+          <li>Re-architected the core payments flow, covering checkout, order management, the in-house payment aggregator and refunds, so it could serve merchants on and off CRED through CRED Pay. Refunds became instant for 99.4% of orders and the checkout pay call went from 5 seconds to 1.</li>
+          <li>Designed and owned the central transaction repository, which gave the app and support agents one place to see every transaction and contributed to a 40% rise in NPS.</li>
+          <li>Built the pricing engine, the fee engine and a generic rule engine behind both. Scaled search for order management to 2,000 requests per second at 10 ms, and replaced Kafka Connect with a custom pipeline that ran 10x faster and was far easier to debug.</li>
+          <li>We used OpenSearch heavily, and reading its source to fix our own performance problems is how I got hooked on databases. I helped other teams model their data in OpenSearch, Pinot and MySQL at scale, and contributed to shared tooling like the rule engine, a Go profiling framework and the Eventi pub-sub platform.</li>
+        </ul>
+      </div>
+    </div>
 
-        <div id="education">
-            <div>
-                <ul>
-                    <li><strong>College of Engineering, Pune</strong></li>
-                    <p style="margin: 0">Bachelor of Technology in Computer Engineering - CGPA 9.01/10</p>
-                    <p style="margin: 0">August 2017 - July 2020</p>
-                    <li><strong>Government Polytechnic Pune</strong></li>
-                    <p style="margin: 0">Diploma in Computer Engineering - Percentage 94.8</p>
-                    <p style="margin: 0">August 2014 - May 2017</p>
-                    <li><strong>Muktangan English School</strong></li>
-                    <p style="margin: 0">Primary and Secondary Education - Percentage 94.8</p>
-                    <p style="margin: 0">July 2004 - May 2014</p>
+    <div class="job row">
+      <span class="when">2020 – 2022</span>
+      <div>
+        <h3>Arcesium <span class="where">· Trinity team</span></h3>
+        <p class="muted">Senior software engineer, Jan 2022 – Jun 2022. Software engineer, Jul 2020 – Dec 2021.</p>
+        <ul>
+          <li>Worked on Trinity, a distributed profit and loss engine for hedge funds that processes millions of trades, built on Kafka, Flink and a custom store on RocksDB. A teammate's <a href="https://www.youtube.com/watch?v=7C3it10L-Jg">Developer Summit talk</a> covers how the team used RocksDB.</li>
+          <li>Spent a lot of time profiling RocksDB and making it faster: switching and tuning memory allocators, and working out how to handle compaction and tombstones under our write load.</li>
+          <li>Optimized and parallelized the core data processor, which cut processing time by 60% and let us onboard a client sending over 10 million events a day.</li>
+          <li>Built a multi-tenant autoscaler on Kubernetes that scaled services on Kafka consumer lag, scheduled runs and pod health. It cut AWS infrastructure cost by 40%.</li>
+          <li>Built a distributed tracing framework for more than ten microservices, with events flowing through Kafka into S3 and queryable in Athena. It brought daily log volume down from about 1 TB to 250 GB.</li>
+        </ul>
+      </div>
+    </div>
 
-				</ul>
-            </div>
-        </div>
+    <div class="job row">
+      <span class="when">2017 – 2022</span>
+      <div>
+        <h3>Internships and freelance work</h3>
+        <ul>
+          <li><strong>VMware</strong>, software engineer intern on the HCX team, Jan – Jun 2020. Integrated HCX with VMware's DICE platform and added automatic DNS configuration on MaaS.</li>
+          <li><strong>Arcesium</strong>, software engineer intern, May – Jul 2019. Built a full-stack tool that let clients run their own parsing logic on upstream data.</li>
+          <li><strong>Freelance</strong>, 2018 – 2020. Built email classification and spam detection for the sales team at Hotstar, a Django service that scraped e-notices from Indian newspapers with OCR, and projects for Manish Vij of Smile Group and Tejinder Migpal of Indiabulls Securities.</li>
+          <li><strong>Freelance for Rario</strong>, a cricket NFT company. Built a containerized MERN app that gave airdrops to crypto users for completing Twitter challenges. It raised Twitter engagement by 300% and followers by 150% month over month.</li>
+          <li><strong>Software Development Section, COEP</strong>, club secretary, 2018 – 2020. Built and shipped a full-stack app for the Indian Medical Association's social security scheme for doctors.</li>
+          <li><strong>Nanostuffs Technologies</strong>, summer intern, 2017. Built the admin panel and the customer-facing site for <a href="https://autoflightlog.com/">Autoflight Log</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-        <!-- 3. Projects  -->
-        <div id="projects">
-            <br />
+  <section>
+    <h2>Education</h2>
+    <div class="row"><span class="when">2017 – 2020</span><div><h3>College of Engineering, Pune</h3><p class="muted">B.Tech in Computer Engineering</p></div></div>
+  </section>
 
-		  <div>
-                <ul>
-                  <li class="proj_name"><strong><a href="https://gitlab.com/sdscoep/ima_all"
-                              target="_blank">Indian Medical Association - Social Security Scheme</a></strong>
-                              <span> Project is Private(Contact me for details) | React | Nodejs | MongoDB |</span>
-                      <br>
-                      <ul>
-                          <li>Visit website - <a href="http://imamssss.com/" target="_blank">IMA SSS Pune</a> </li>
-                          <li>Social Security Scheme for Indian Medical Association - LIC for Doctors</li>
-                          <li>Built and end-to-end website, User's View and Admin's View for IMA to manage their SSS Scheme.</li>
-                      </ul>
-                  </li>
-                    <li class="proj_name"><strong><a href="https://gitlab.com/savan_nahar68/hostel_admission"
-                                target="_blank">Hostel Admission for CoEP</a></strong>
-                        <span> | PHP | SQL | Bootstrap |</span>
-                        <br>
-                        <ul>
-                            <li>Platform to manage Admission process of College Of Engineering, Pune's Hostel</li>
-                            <li>Stood as 1st runner up for this project at Mindspark Hackathon</li>
-                            <li>Dynamic and interactive UI for user to control all the device</li>
-                            <li>Two main features of our project which added us to list of winners were the fake document prediction (Using tesseract, Google Vision API
-                                and Deep NN) and Room prediction.</li>
-                        </ul>
-                    </li>
-                    <br />
-                    <li class="proj_name"><strong><a target = _blank href="https://github.com/savannahar68/ClipboardHistory"> Clipboard History </a></strong>
-                        <span> | React | Electron | lowDb |</span>
-                        <br>
-                        <ul>
-                            <li>Created an Application in Electron to recreate Window’s Clipboard History for all Operating Systems.</li>
-                            <li>Packaged and released this application on Github</li>
-                        </ul>
-                    </li>
-                    <br />
+  <section>
+    <h2>Outside work</h2>
+    <p>Outside work you'll find me trekking in Nepal, at the gym, or figuring out a new options strategy to win back what the last one lost. The one I'm backtesting right now buys Nifty options when the 20-day moving average crosses above the 50-day, and sells on the reverse cross.</p>
+  </section>
 
-                    <li class="proj_name">
-                        <strong><a target = _blank href = "https://github.com/savannahar68/COVID19-Online_Justice_Court-">COVID19 - Online Justice Court</a>
-                    </strong>
-                        <span> | React | Nodejs | DynamoDb | S3 |</span>
-                        <ul>
-                            <li>Online Justice court system for Government of India</li>
-                            <li>Judge, Lawyer, Petitorner, Clerk and General Public view built</li>
-							<li>Integrated with Jitsi meet, for end to end encrypted video call for solving cases</li>
-                        </ul>
-                    </li>
-                    <br />
+  <footer>
+    <span>Savan Nahar</span>
+  </footer>
 
-                    <li class="proj_name"><strong><a target = _blank href = "https://github.com/savannahar68/YTFB_Chrome_Extension">Youtube FB Chrome Extension</a></strong>
-                        <span> | Google Chrome Extension APIs | Javascript |</span>
-                        <ul>
-                            <li>Sync volume of all the videos on facebook </li>
-                            <li>Skips Ad on youtube after 5 seconds</li>
-                        </ul>
-                    </li>
-
-                    <br />
-
-                    <li class="proj_name"><strong><a target = _blank href = "https://github.com/savannahar68/distrideochat">Distributed Video Calling Application using PeerJS</a></strong>
-                        <span> | React | Redux | Nodejs | MongoDb | Peerjs |</span>
-                        <ul>
-                            <li>Distributed video/audio conferencing application, which is designed to work on the edge, with very less interference of the server </li>
-                            <li>Main task which I did on this project was to integrate it with Redux</li>
-                            <li>https://distrideo.ml</li>
-                        </ul>
-                    </li>
-
-                    <br />
-
-                    <li class="proj_name"><strong><a target = _blank href = "https://harshhospital.org/">Hospial Website</a></strong>
-                        <span> | JavaScript | HTML | Css | PHP | </span>
-                        <ul>
-                            <li>Website for Harsh Hospital</li>
-                        </ul>
-                    </li>
-                    <br />
-                </ul>
-            </div>
-        </div>
-
-        <div id="experience">
-            <div>
-                <ul>
-                    <li><strong>Arcsium India PVT. LTD - Senior Software Engineer</strong></li>
-                    <ul>
-                        <li>Jul 2020 – Present</li>
-                        <li>Working on creating a profit and loss engine having distributed architecture, where the system needs to process millions of incoming trades.</li>
-					</ul>
-                </ul>
-                <ul>
-                    <li><strong>VMware, India - Software Engineering Intern</strong></li>
-                    <ul>
-                        <li>Jan 2020 – June 2020</li>
-                        <li>Worked with Hybridity Cloud Extension team on HCX product which eases out lift an shift of datacenter migrations across clouds.</li>
-                        <li>Added a feature in existing HCX suite to support HCX-DICE integration - Angular, Spring, Mongodb</li>
-						<li>Worked on POC for Low and no Downtime migration of Virtual Machine with Multi-Writer disk for Clustered application </li>
-					</ul>
-                </ul>
-                <ul>
-					<li><strong>CoEP’s Software Development Section</strong></li>
-                    <ul>
-                        <li>April 2019 – Apil 2020 - Club Secretary</li>
-                        <li>September 2018 – Apil 2019 - Senior Software Developer</li>
-                        <li>SDS is a team of students who take up projects with the aim of resolving technical needs of the college and other external organization</li>
-                        <li>My task as a secretary apart from working on projects was to manage all the operations of club, assign and complete projects, conducts sessions and workshops</li>
-                        <li>We were successful in developing and deploying multiple projects, most of them developed in MERN and LAMP stack.</li>
-                    </ul>
-                </ul>
-                <ul>
-					<li><strong>CoEP’s Data Science Artificial Intelligence Club</strong></li>
-                    <ul>
-                        <li>November 2018 – Apil 2020 - Machine Learning Developer</li>
-                        <li>Worked on Research papers and taking parts in ML/DL competitions.</li>
-                    </ul>
-				</ul>
-				<ul>
-					<li><strong>Arcsium India PVT. LTD - Summer Intern</strong></li>
-                    <ul>
-                        <li>May 2019 – July 2019</li>
-                        <li>Worked with Platform Integration team, to build in house tool which will help developers to know the Errors faced by customers at single glance</li>
-                        <li>Redesigned the entire backend API in the most efficient way with Spring Boot, supported with frontend in React and end to end testing in Cypress.</li>
-                    </ul>
-				</ul>
-				<ul>
-					<li><strong>Nanostuffs Technologies Pvt. Ltd.</strong></li>
-                    <ul>
-                        <li>April 2017 – August 2017</li>
-                        <li>Worked with the backend team on live project, under their guidance build end to end website for<a target = _blank href = "https://autoflightlog.com/">AutoFlightLog </a></li>
-                        <li>Wrote APIs for AutoFlightLog project which were used by Mobile Development Team</li>
-                        <li>Used PHP with Codeigniter framework and SQL as database</li>
-                    </ul>
-                </ul>
-            </div>
-        </div>
-
-        <div id="ls">
-            <div>
-                <div><strong>Available Commands</strong></div>
-                <p>about, education, projects, experience, skills, achievements,
-                    contact, download, clear</p>
-            </div>
-        </div>
-
-        <div id="skills">
-            <div>
-                <ul>
-                    <li><strong>Languages</strong> - Java, Kotlin, Python, JavaScript, Typescript</li>
-                    <li><strong>Web Development</strong> - HTML, CSS, jQuery, JavaScript, php, MERN, MEAN stack</li>
-                    <li><strong>Databases</strong> - MongoDB, MySQL</li>
-                    <li><strong>Operating Systems</strong> - Linux , Windows, MacOS</li>
-                    <li><strong>Tools/Technologies</strong> - Selenium, Git</li>
-                    <li><strong>Framework/Libraries</strong> - Nodejs, Reactjs, Angular, Reduxjs, Spring Boot, Django</li>
-                </ul>
-            </div>
-
-        </div>
-		<div id="achievements">
-			          <pre style="color:white">
-                        Winner, Hackathon Organized by https://rfrfoundation.org/ 2020
-       ___________      Newbiew category winner - Arcesium Virtual Hackathon
-      '._==_==_=_.'	2nd Runner Up, ThreadBit hackathon 2019 organized by IIT Indore in association with Arcesium
-      .-\:      /-.	Runner Up ,MIT-WPU Hackathon 2019
-     | (|:.     |) |	Runner Up ,MIT-WPU Codeathon 2019
-      '-|:.     |-'	In Top 5 - Philip Data Science Hackahton(Twice 2018/19) (amongst 7000+ participants)
-        \::.    /	1st Runner Up ,Mindspark Hackathon 2018
-         '::. .'	Runner Up Webber - Website designing competition by PCCOE, Pune 2017
-           ) (		Gold Medalist at Government Polytechnic Pune
-         _.' '._	Best Student award by Rotart Club,Pune
-        `"""""""`       Conducted workshops on MERN Stack, Gatsby with GraphQL and ReduxJs at Software Development Section CoEP.
-					  </pre>
-		 </div>
-
-
-
-		<!-- 6. Contact  -->
-        <div id="contact">
-            <p>
-                Email: <a href="mailto:savannaharwork@gmail.com" target="_blank">savannaharwork@gmail.com</a><br>
-                <a href="https://www.linkedin.com/in/savannahar/"
-                    target="_blank">LinkedIn</a> |
-                <a href="https://github.com/savannahar68"
-                    target="_blank">github</a> |
-                <a href="https://medium.com/@savannahar68"
-                    target="_blank">Medium</a> |
-                <a href="https://twitter.com/savan_nahar68"
-                    target="_blank">Twitter</a> |
-               </p>
-        </div>
-
-        <div id="download">
-            <p>Downloading resume...<br>
-                If you are facing any problem(popup blocker), <br>then click <strong><a target = _blank href="resume.pdf">here</a></strong> to
-                download.
-            </p>
-        </div>
-
-        <div id="error">
-            <p style="color:red;"><strong>Error</strong>: Command not found!</p>
-            <pre style="color:white">
-        < Enter <strong style="color:#ff00e4"><i>help</i></strong> to get list of all available commands >
-        -----------------------------------------------------------
-              _
-             /|\
-            /_|_\
-          ____|____
-          \_o_o_o_/
-         ~~ |     ~~~~~
-         ___t_________
-
-		</pre>
-
-
-        </div>
-
-        <div id="clear"></div>
-
-        <div id="help">
-            <div class="col-md-5">
-                <table class="table borderless table-sm">
-                    <thead>
-                        <tr>
-                            <th>command</th>
-                            <th>description</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>about</td>
-                            <td>Read more about me</td>
-                        </tr>
-                        <tr>
-                            <td>education</td>
-                            <td>Where I got the degrees?</td>
-                        </tr>
-
-                        <tr>
-                            <td>projects</td>
-                            <td>What I have done?</td>
-
-                        </tr>
-
-                        <tr>
-                            <td>experience</td>
-                            <td>Where did I work?</td>
-
-                        </tr>
-                        <tr>
-                            <td>skills</td>
-                            <td>Got any skills?</td>
-
-                        </tr>
-						<tr>
-                            <td>achievements</td>
-                            <td>Some awards and recognition</td>
-
-                        </tr>
-                        <tr>
-                            <td>contact</td>
-                            <td>How to reach me?</td>
-
-                        </tr>
-
-                        <tr>
-                            <td>download</td>
-                            <td>Download my resume</td>
-
-                        </tr>
-
-                        <tr>
-                            <td>clear</td>
-                            <td>clear the window</td>
-
-                        </tr>
-                    </tbody>
-                </table>
-
-            </div>
-        </div>
-
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-        <script type='text/javascript' src="resume.js"></script>
+</main>
 </body>
-
 </html>
