@@ -32,7 +32,7 @@
         <a href="mailto:savannaharwork@gmail.com">email</a>
       </nav>
     </div>
-    <img src="/assets/savan.jpg" alt="Savan Nahar">
+    <button class="photo" type="button" aria-label="Open photo"><img src="/assets/savan.jpg" alt="Savan Nahar"></button>
   </header>
 
   <section>
@@ -156,6 +156,29 @@
   </footer>
 
 </main>
+<dialog id="photo">
+  <figure>
+    <img src="/assets/savan.jpg" alt="Savan Nahar">
+    <figcaption>
+      <p>If you clicked on this, we should talk. Don't hesitate to send a message. You already know me.</p>
+      <p class="photo-links"><a href="mailto:savannaharwork@gmail.com">email</a><a href="https://www.linkedin.com/in/savannahar/">linkedin</a></p>
+    </figcaption>
+  </figure>
+  <button class="photo-close" type="button" aria-label="Close">close</button>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('photo'), btn = document.querySelector('.photo');
+  if (!dlg || !btn || !dlg.showModal) return;
+  btn.addEventListener('click', function () {
+    dlg.showModal();
+    if (window.posthog && posthog.capture) posthog.capture('photo_opened');
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg || e.target.classList.contains('photo-close')) dlg.close();
+  });
+})();
+</script>
 <script src="/assets/gh.js" defer></script>
 <script data-goatcounter="https://navas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
