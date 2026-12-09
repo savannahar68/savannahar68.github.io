@@ -65,6 +65,12 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   border-radius: 50%;
   cursor: zoom-in;
   line-height: 0;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.photo:hover {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 7px var(--accent);
+  transform: scale(1.03);
 }
 .photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .intro img {
