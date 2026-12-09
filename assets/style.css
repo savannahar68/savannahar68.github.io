@@ -57,6 +57,8 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   align-items: start;
 }
 .photo {
+  appearance: none;
+  -webkit-appearance: none;
   padding: 0;
   border: 0;
   background: none;
